@@ -1,418 +1,233 @@
-
 body {
     display: flex;
-    flex-direction: column; /* Empilha os blocos um embaixo do outro */
-    margin: 0;
-    padding: 10px;          /* Dá um respiro nas bordas */
-    background: #ccc;
-}
-
-header{
-    display: flex;
     align-items: center;
-
-
+    justify-content: center;
+    flex-direction: column;
+    background: #f1f5f9; /* Mudado de #ccc para um cinza azulado muito mais limpo e moderno */
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh; 
+    margin: 0;
+    padding: 40px 20px; 
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
-
 .titulo-principal {
     font-family: 'Segoe UI', Roboto, sans-serif;
-    font-size: 2.5rem;
-    color: #333;
-    gap: 5px;
+    font-size: 2.8rem;
+    color: #1e293b;
+    text-align: center;
     margin-bottom: 20px;
+    letter-spacing: -1px;
+    width: 100%; 
 }
-
-.menu ul{
-    list-style: none;
-    display: flex;
-    margin-left: 650px;
-    margin-top: 20px;
-  
-
-}
-
-.menu a{
-    padding: 15px;
-    display: inline-block;
-    transition: transform 0.2s ease;
-    text-decoration: none;
-    text-decoration: none; /* Remove o sublinhado padrão */
-    color: black;
-    &&:hover{
-        transform: scale(1.1);
-        text-decoration: underline;
-        text-decoration-color: black; /* Cor da linha (ex: dourado) */
-        text-decoration-thickness: 1px; /* Grossura da linha */
-        text-underline-offset: 8px;    /* Distância entre o texto e a linha */
-    }
-}
-
-.menu ul li a{
-    text-decoration: none;
-    display: inline-block;
-    font-size: 22px;
-    color: #000000;
-
-}
-
-/*-----CSS do "conteiner-main"-----*/
-.mapa-container {
-    text-align: center;
-    margin: 20px 0;
-}
-
-/*-----CSS do "conteiner-main"-----*/
-.mapa-container {
-    text-align: center;
-    margin: 20px 0;
-}
-
-#mapa-mundi {
-    width: 300px; /* Tamanho inicial pequeno */
-    cursor: zoom-in;
-    transition: all 0.4s ease-out; /* Suaviza todas as mudanças */
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    z-index: 1;
-}
-
-/* 1. A MÁGICA: A Tabebla Expandida flutua no centro */
-#mapa-mundi.expandido {
-    position: fixed; /* Tira do fluxo e fixa na tela */
-    top: 50%;         /* Posiciona o topo no meio da tela */
-    left: 50%;        /* Posiciona o lado esquerdo no meio da tela */
-    transform: translate(-50%, -50%); /* Centraliza perfeitamente o elemento */
-    
-    width: 90vw;      /* Ocupa 90% da largura da janela */
-    max-width: 1000px;
-    height: auto;     /* Mantém a proporção */
-    
-    cursor: zoom-out;
-    z-index: 1000;    /* Garante que fique acima do overlay */
-}
-
-/* 2. O OVERLAY: Escurecer o fundo quando expandir */
-/* Usamos ::before no body para criar a camada preta */
-body.mapa-aberto::before {
-    content: "";
-    position: fixed; /* Fixado na tela */
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.8); /* Preto com 80% de opacidade */
-    z-index: 500;  /* Fica abaixo do mapa expandido (1000) mas acima de tudo */
-    opacity: 1;
-    transition: opacity 0.4s;
-}
-
-.instrucao {
-    font-size: 20px;
-    margin-top: 10px;
-}
-
 .titulo-principal span {
     color: #43d46f;
-    font-weight: 300;
+    font-weight: bold;
+}
+.txt_principal {
+    max-width: 800px;
+    margin: 10px auto;
+    padding: 5px; 
+    font-size: 1.1rem;
+    line-height: 1.6;
+    text-align: justify;
+    color: #475569;
 }
 
-.flex5 {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
+hr {
+    border: 0;
+    border-top: 1px solid #cbd5e1;
     width: 100%;
+    max-width: 700px;
+    margin: 30px 0;
+    opacity: 0.5;
 }
-
 .flex6 {
     display: flex;
-    align-items: center;
-    margin-left:220px ;
-    margin-bottom: 80px;
+    align-items: flex-start;
     justify-content: center;
-    flex-direction: wrap;
-    gap: 50px;
-    flex-wrap: wrap-reverse; /* Importante para não sumir em telas pequenas */
+    flex-direction: row;
+    gap: 40px;
+    flex-wrap: wrap-reverse; 
+    width: 100%;
+    max-width: 1100px;
 }
-
 .conteiner {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
     width: 100%;
-    max-width: 500px; /* Evita que o container fique gigante */
-    min-height: 500px;
-    border-radius: 40px;
-    padding: 20px;
+    max-width: 480px; 
+    min-height: auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px; /* Suavizado de 40px para um visual de card profissional */
+    padding: 30px 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
 }
-
-.flex4{margin-bottom: 60px; position: relative;}
-
-.flex7{ display: flex;  }
-
+.flex4 { 
+    margin-bottom: 40px; 
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 .flex2 {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(5px);
+    background: #0f172a; /* Fundo escuro elegante para contrastar com os blocos */
     padding: 15px 25px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
     gap: 15px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin-bottom: 20px;
 }
-
-.relogio {
+.relogio, .relogio2 {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background: #000;
+    background: #1e293b;
     color: #fff;
-    width: 75px;
+    width: 80px;
     height: 85px;
     border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
-
-.relogio span:first-child { font-size: 1.8rem; font-weight: bold; }
-
-.relogio .txt { font-size: 0.7rem; opacity: 0.8; }
-
+.relogio span:first-child, .relogio2 span:first-child { 
+    font-size: 2rem; 
+    font-weight: bold; 
+    color: #43d46f; 
+}
+.relogio .txt, .relogio2 .txt { 
+    font-size: 0.65rem; 
+    opacity: 0.8; 
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
 .data {
-    margin-top: 20px;
+    margin-bottom: 25px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    color: white;
-    padding: 12px 25px;
-    background: rgba(0, 0, 0, 0.5);
-    border-radius: 8px;
-    font-size: 2rem;
-    font-family: monospace;
+    gap: 8px;
+    color: #0f172a;
+    padding: 10px 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+}
+
+/* Container de Exibição dos Dados da API */
+.conteiner-pais {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 15px;
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+#nome-pais { color: #1e293b; font-size: 1.2rem; margin: 0 0 5px 0; }
+#capital { color: #64748b; margin: 0 0 10px 0; }
+#bandeira {
+    margin: 0 auto;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
 input {
     width: 100%;
-    max-width: 300px;
-    height: 40px;
-    border-radius: 10px;
-    border: none;
+    max-width: 320px;
+    height: 45px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
     text-align: center;
     font-size: 16px;
     margin-bottom: 20px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+input:focus {
+    border-color: #43d46f;
 }
 
-/*------CSS dos botões------*/
-.botao { display: flex; gap: 20px; }
-
+.botao { display: flex; gap: 10px; width: 100%; justify-content: center; }
 button {
     cursor: pointer;
-    transition: transform 0.2s;
-    border-radius: 20px;
-    padding: 10px 20px;
+    transition: all 0.2s;
+    border-radius: 12px;
+    padding: 12px 20px;
     font-weight: bold;
+    font-size: 0.9rem;
+    border: none;
 }
+#calcule { background: #43d46f; color: white; }
+#btreset { background: #64748b; color: white; }
+#btinform { background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569; }
 
-#calcule, #btreset { background: #43d46f; color: white; border: none; }
-
-#btinform { background: #eee; border: 1px solid #ccc; }
-
-button:hover { transform: scale(1.05); }
-
-.referencia-fuso{
-    background: white;
-    border-collapse: collapse;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    z-index: 100;
-    width: 400px;
-    height: 600px;
-    margin-left: 10px;
+/* ESTILIZAÇÃO DO BOTÃO DE LOCALIZAÇÃO (id: calcular_Geo) */
+#calcular_Geo {
+    background: #cbd5e1;
+    color: #94a3b8;
+    cursor: not-allowed;
+    transition: all 0.3s ease;
 }
-
-.referencia-fuso button{
-    background: #eeeeee00;
-    border-color: #eeeeee00;
-}
-
-.abrir summary {
+/* Estado dinâmico ativado via JS após pesquisar fuso */
+#calcular_Geo.ativo {
+    background: #2563eb;
+    color: white;
     cursor: pointer;
-    color: cornflowerblue;
-    background-color: #eeeeeea4;
-    border-radius: 20px;
+    animation: pulse 2s infinite;
+}
+button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+.referencia-fuso {
+    margin-top: 25px;
+    width: 100%;
+}
+.referencia-fuso summary {
+    cursor: pointer;
+    color: #2563eb;
     font-weight: bold;
     padding: 10px;
 }
-
-.referencia-fuso td, th { 
-    padding: 10px; 
-    border: 1px solid #eee; 
-    font-size: 1.0rem;
-    
+.referencia-fuso[open] table {
+    margin: 15px auto 0 auto;
+    border-collapse: collapse;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    width: 100%;
+    background: white;
 }
+.referencia-fuso td, th { padding: 10px; border: 1px solid #e2e8f0; font-size: 0.8rem; text-align: left; }
+.referencia-fuso th { background: #f8fafc; color: #475569; }
 
-/* Nota flutuando logo abaixo da tabela automaticamente */
 .nota {
-    display: none;
     background: #fff3cd;
     padding: 10px;
-    border-radius: 4px;
-    font-size: 0.9rem;
-    margin-top: 5px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    color: #856404;
+}
+.mapaMundi{
+    width: 45%;
+    border-radius: 16px;
 }
 
-@media (max-width: 400px) {
-
-    body{
-        display: flex;
-        flex-direction: column; /* Empilha Header -> Tabela -> Relógio */
-        align-items: center; 
-        justify-content: flex-start;
-        overflow-x: hidden; /* Proíbe o deslize para os lados */
-        padding: 10px;
-        width: 100vw;
-    }
-
-    header{
-        display: flex;
-        align-items: center;
-        flex-direction: column;
-    }
-
-    .menu ul{
-        list-style: none;
-        display: flex;
-        margin-left: 0.50rem;
-        margin-top: 10px;
-    }
-
-    .menu a{
-        padding: 15px;
-        display: inline-block;
-        transition: transform 0.2s ease;
-        text-decoration: none;
-        text-decoration: none; /* Remove o sublinhado padrão */
-        color: black;
-        &&:hover{
-            transform: scale(1.1);
-            text-decoration: underline;
-            text-decoration-color: black; /* Cor da linha (ex: dourado) */
-            text-decoration-thickness: 1px; /* Grossura da linha */
-            text-underline-offset: 8px;    /* Distância entre o texto e a linha */
-        }
-    }
-
-    .menu ul li a{
-        text-decoration: none;
-        display: inline-block;
-        font-size: 22px;
-        color: #000000;
-
-    }
-
-   .conteiner2{
-        display: block;
-        padding-bottom: 100px;
-   }
-
-   .flex7 {
-        display: flex;
-        flex-direction: column; /* Tabela fica em cima do Relógio */
-        align-items: center;
-        width: 100%;
-        gap: 20px;
-    }
-
-    .flex6 {
-        margin-left: 0; /* Remove qualquer margem que empurre para o lado */
-        display: flex;
-        justify-content: center;
-        width: 100%;
-    }
-
-    .referencia-fuso{
-        background: white;
-        border-collapse: collapse;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        z-index: 100;
-        width: 20rem;
-        height: 5rem;
-         
-    }
-
-    .abrir summary {
-        cursor: pointer;
-        color: cornflowerblue;
-        background-color: #eeeeeea4;
-        border-radius: 20px;
-        font-weight: bold;
-        padding: 10px;
-        width: 10.5rem;
-    }
-
-    .referencia-fuso td, .referencia-fuso th {
-        padding: 8px 3px;   /* Diminui o respiro interno das células */
-        font-size: 0.85rem; /* Diminui o tamanho da letra */
-    }
-
-    /* Ajuste para o link não ficar muito pequeno para o dedo clicar */
-    .referencia-fuso a {
-        display: block;
-        padding: 5px 0;
-    }
-    
-    #mapa-mundi .expandido{
-        width: 105vw;
-        transform: translate(-50%, -50%) scale(1);
-    }
-
-    .flex2 {
-        display: flex;
-        justify-content: center;
-        align-items: baseline;
-        background: rgba(255, 255, 255, 0.2);
-        backdrop-filter: blur(5px);
-        padding: 15px 25px;
-        border-radius: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        gap: 15px;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);  
-    }
-
-    .flex4{
-        margin-bottom: 60px; 
-        position: relative;
-    }
-
-    .relogio {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        background: #000;
-        color: #fff;
-        width: 5.0rem;
-        height: 5.0rem;
-        border-radius: 8px;
-    }
-
-    .data {
-        margin-top: 20px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        color: white;
-        padding: 12px 25px;
-        background: rgba(0, 0, 0, 0.5);
-        border-radius: 8px;
-        font-size: 2rem;
-        font-family: monospace;
-    }
-
-
-}   
-
-
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}

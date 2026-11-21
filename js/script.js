@@ -1,10 +1,14 @@
-
+// Elementos do relógio e Data
 const dia = document.querySelector('#dia')
 const mes = document.querySelector('#mes')
 const ano = document.querySelector('#ano')
 const hora = document.querySelector('#horas')
 const minuto = document.querySelector('#minutos')
 const segundo = document.querySelector('#segundos')
+const hora2 = document.querySelector('#horas2')
+const minuto2 = document.querySelector('#minutos2')
+const segundo2 = document.querySelector('#segundos2')
+
 const btinform = document.querySelector('#btinform')
 const inputpaís = document.querySelector('#nome')
 const calcule = document.querySelector('#calcule')
@@ -12,34 +16,26 @@ const resultado = document.querySelector('#resultado')
 const como_usa = document.querySelector('#como')
 const btreset = document.querySelector('#btreset')
 const fuso = document.querySelector('#fuso')
+const diferencaElemento = document.querySelector('#diferenca') 
 
-let intervaloLocal = setInterval(relogio, 1000)
-let intervaloMundial = null;
-let intervaloAtivo = null;
+const btnGeo = document.querySelector('#calcular_Geo');
 
+// Gerenciador Único de Ciclo de Tempo
+let loopRelogio = null;
+
+// Inicia o ciclo principal assim que a aplicação roda
+iniciarCiclo();
+
+// Eventos do JS------
 btinform.addEventListener('click', informacao)
 calcule.addEventListener('click', mostrarHoraMundial)
 btreset.addEventListener('click', resetaRelogio)
 
-function preencherInput(texto) {
-    
-    inputpaís.value = texto; // "Joga" o texto no input
-    
-    // Opcional: Dispara o filtro automaticamente após preencher
-    input.dispatchEvent(new Event('keyup')); 
-}
-
-// Função Única de Inicialização
-function iniciarRelogio(funcao, parametro = null) {
-    if (intervaloAtivo) clearInterval(intervaloAtivo); // LIMPA TUDO ANTES DE COMEÇAR
-    
-    // Executa a primeira vez sem delay
-    parametro ? funcao(parametro) : funcao(); 
-    
-    // Define o novo intervalo
-    intervaloAtivo = setInterval(() => {
-        parametro ? funcao(parametro) : funcao();
-    }, 1000);
+inputpaís.addEventListener('keyup', enter)
+function enter(e){
+    if (e.key === 'Enter'){
+        mostrarHoraMundial()
+    }
 }
 
 function informacao(){
@@ -47,113 +43,183 @@ function informacao(){
         como_usa.textContent = ""
     } else {    
         como_usa.textContent = `
-            ✅  **COMO USAR:** Digite o Estado, ou fuso horário no formato IANA (Região/Cidade, Ex: Asia/Tokyo).
-            ⚠️  O código aceita nome de cidade, como entrada, para selecionar fuso horario (Ex: "Salvador"). 
-            ➡️  Use o botão "Ver Horário" para atualizar, ou o "Resetar" para voltar à hora local.`;
+            ✅ COMO USAR: 
+            1️⃣ Digite o fuso horário no formato IANA (Ex: Asia/Tokyo) ou abra a "Tabela de Referência" e clique diretamente sobre o fuso desejado para preencher o campo.
+            2️⃣ Clique em "Ver Horário" para fazer o relógio principal rodar continuamente no horário escolhido.
+            3️⃣ Se quiser ver informações do país deste fuso, clique em "Localização" para puxar os dados geopolíticos e a bandeira direto da API.
+            ➡️ Use o botão "Resetar" para limpar as buscas e voltar a exibir a sua hora local.`;
         como_usa.style.color = "black"
     }
 }
 
-let timerMenagem;
+let timerMensagem;
 
 function exibirMensagem(texto, cor, tempo = 5000){
     resultado.textContent = texto;
     resultado.style.color = cor;
     resultado.style.opacity = '1';
 
-    if (timerMenagem) clearTimeout(timerMenagem);
-        timerMenagem = setTimeout(() => {
-            resultado.style.opacity = '0';
-            setTimeout(() => {resultado.textContent = ''; }, 300) 
+    if (timerMensagem) clearTimeout(timerMensagem);
+    timerMensagem = setTimeout(() => {
+        resultado.style.opacity = '0';
+        setTimeout(() => {resultado.textContent = ''; }, 300) 
     }, tempo);
 }
 
-function mostrarHoraMundial(){
-    clearInterval(intervaloLocal); 
-    if (intervaloMundial) {
-        clearInterval(intervaloMundial);
-    }
-    const local = inputpaís.value.trim();
+// Inicia ou reinicia o temporizador principal garantindo sincronia única
+function iniciarCiclo(fusoMundial = null) {
+    if (loopRelogio) clearInterval(loopRelogio);
     
-
-    if (local === "") {
-        exibirMensagem("Erro: A entrada fornecida contém caracteres ou informações inválidas. O sistema não conseguiu reconhecer o conteúdo. Revise o texto e tente novamente.", "red");
-        return;
-    }
-   
-
-    atualizarHoraMundial(local);
-
-    fuso.textContent = `Exibindo horário para: ${local}`;
-    fuso.style.color = "black";
-        
-    intervaloMundial = setInterval(() => atualizarHoraMundial(local), 1000);
+    // Roda imediatamente a primeira vez para evitar delay visual de 1 segundo
+    atualizarTodosOsRelogios(fusoMundial);
     
+    loopRelogio = setInterval(() => {
+        atualizarTodosOsRelogios(fusoMundial);
+    }, 1000);
 }
 
-function resetaRelogio(){
-    if (intervaloMundial){
-        clearInterval(intervaloMundial)
-    }
-    inputpaís.value = ''
-    fuso.textContent = ''
-    resultado.textContent = `Relógio resetado. Exibindo hora local.`;
-    resultado.style.color = "black";
-    relogio();
-    intervaloLocal = setInterval(relogio, 1000);
-}
-
-function atualizarHoraMundial(local) {
-    try {
-        const hoje = new Date();
-        
-        const opcoesHora = {
-            timeZone: local,
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: false
-        };
-
-        const opcoesData = {
-            timeZone: local,
-            day: '2-digit',
-            month: '2-digit',
-            year: 'numeric'
-        };
-
-        // .replace(/\u200E/g, '') limpa caracteres invisíveis que bugam o tamanho da string
-        const horaFormatada = hoje.toLocaleTimeString("pt-BR", opcoesHora).replace(/\u200E/g, '');
-        const partesHora = horaFormatada.split(":");
-        
-        // Garantimos 2 dígitos limpando espaços e usando padStart
-        hora.textContent = partesHora[0].trim().padStart(2, '0');
-        minuto.textContent = partesHora[1].trim().padStart(2, '0');
-        segundo.textContent = partesHora[2].trim().padStart(2, '0');
-
-        const dataFormatada = hoje.toLocaleDateString("pt-BR", opcoesData).replace(/\u200E/g, '');
-        const partesData = dataFormatada.split("/");
-        dia.textContent = partesData[0].trim().padStart(2, '0');
-        mes.textContent = partesData[1].trim().padStart(2, '0');
-        ano.textContent = partesData[2].trim();
-
-        return true; 
-    } catch (erro) {
-        resultado.textContent = "Erro: Fuso horário inválido.";
-        resultado.style.color = "red";
-        return false;
-    }
-}
-
-function relogio() {
+// Centraliza a renderização de dados cronológicos no DOM
+function atualizarTodosOsRelogios(fusoMundial) {
     const hoje = new Date();
     
-    // Usamos String(...) + padStart(2, '0') para garantir 2 dígitos sempre
-    hora.textContent = String(hoje.getHours()).padStart(2, '0');
-    minuto.textContent = String(hoje.getMinutes()).padStart(2, '0');
-    segundo.textContent = String(hoje.getSeconds()).padStart(2, '0');
-    
-    dia.textContent = String(hoje.getDate()).padStart(2, '0');
-    mes.textContent = String(hoje.getMonth() + 1).padStart(2, '0');
-    ano.textContent = hoje.getFullYear();
+    // 1. Sempre atualiza o relógio secundário (Hora Local de São Paulo)
+    hora2.textContent = String(hoje.getHours()).padStart(2, '0');
+    minuto2.textContent = String(hoje.getMinutes()).padStart(2, '0');
+    segundo2.textContent = String(hoje.getSeconds()).padStart(2, '0');
+
+    // 2. Atualiza o relógio principal com base no modo ativo (Local ou Customizado)
+    if (!fusoMundial) {
+        hora.textContent = String(hoje.getHours()).padStart(2, '0');
+        minuto.textContent = String(hoje.getMinutes()).padStart(2, '0');
+        segundo.textContent = String(hoje.getSeconds()).padStart(2, '0');
+        
+        dia.textContent = String(hoje.getDate()).padStart(2, '0');
+        mes.textContent = String(hoje.getMonth() + 1).padStart(2, '0');
+        ano.textContent = hoje.getFullYear();
+    } else {
+        try {
+            const opcoesHora = { timeZone: fusoMundial, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false };
+            const opcoesData = { timeZone: fusoMundial, day: '2-digit', month: '2-digit', year: 'numeric' };
+
+            const horaFormatada = hoje.toLocaleTimeString("pt-BR", opcoesHora).replace(/\u200E/g, '');
+            const partesHora = horaFormatada.split(":");
+            
+            hora.textContent = partesHora[0].trim().padStart(2, '0');
+            minuto.textContent = partesHora[1].trim().padStart(2, '0');
+            segundo.textContent = partesHora[2].trim().padStart(2, '0');
+
+            const dataFormatada = hoje.toLocaleDateString("pt-BR", opcoesData).replace(/\u200E/g, '');
+            const partesData = dataFormatada.split("/");
+            dia.textContent = partesData[0].trim().padStart(2, '0');
+            mes.textContent = partesData[1].trim().padStart(2, '0');
+            ano.textContent = partesData[2].trim();
+
+            if (diferencaElemento) {
+                const horaLocalNum = hoje.getHours();
+                const horaMundialNum = parseInt(partesHora[0].trim());
+                let diferenca = horaMundialNum - horaLocalNum;
+
+                if (diferenca > 12) diferenca -= 24;
+                if (diferenca < -12) diferenca += 24;
+
+                if (diferenca === 0) {
+                    diferencaElemento.textContent = "Mesmo horário do seu relógio local.";
+                } else if (diferenca > 0) {
+                    diferencaElemento.textContent = `Este fuso está ${diferenca} ${diferenca === 1 ? 'hora à frente' : 'horas à frente'} do seu horário local.`;
+                } else {
+                    diferencaElemento.textContent = `Este fuso está ${Math.abs(diferenca)} ${Math.abs(diferenca) === 1 ? 'hora atrás' : 'horas atrás'} do seu horário local.`;
+                }
+            }
+        } catch (erro) {
+            // Se o fuso salvo no localStorage for quebrado, força o reset preventivo
+            resetaRelogio();
+        }
+    }
 }
+
+function mostrarHoraMundial(){
+    const local = inputpaís.value.trim();
+
+    if (local === "") {
+        exibirMensagem("Erro: A entrada fornecida contém caracteres ou informações inválidas.", "red");
+        return;
+    }
+
+    // Validação preventiva de fuso utilizando a API nativa do ECMAScript
+    try {
+        Intl.DateTimeFormat(undefined, {timeZone: local});
+        
+        localStorage.setItem('ultimoFusoEstudado', local);
+        resultado.textContent = "";
+        fuso.textContent = `Exibindo horário para: ${local}`;
+        fuso.style.color = "black";
+        
+        if (btnGeo) btnGeo.classList.add('ativo');
+
+        // Reinicia o ciclo passando o novo fuso estável
+        iniciarCiclo(local);
+
+    } catch (e) {
+        resultado.textContent = "Erro: Fuso horário inválido.";
+        resultado.style.color = "red";
+        if (btnGeo) btnGeo.classList.remove('ativo');
+        if (diferencaElemento) diferencaElemento.textContent = "";
+    }
+}
+
+function resetaRelogio() {
+    localStorage.removeItem('ultimoFusoEstudado');
+    inputpaís.value = "";
+    resultado.textContent = "";
+    fuso.textContent = "";
+    
+    if (diferencaElemento) diferencaElemento.textContent = ""; 
+    
+    document.querySelector('#nome-pais').innerText = "País: ...";
+    document.querySelector('#capital').innerText = "Capital: ...";
+    
+    const bandeira = document.querySelector('#bandeira');
+    if (bandeira) {
+        bandeira.src = "";
+        bandeira.style.display = "none";
+    }
+
+    if (btnGeo) btnGeo.classList.remove('ativo');
+
+    // Restaura o ciclo padrão sem parâmetros de fuso externo
+    iniciarCiclo(null);
+}
+
+function preencherInput(textoFuso) {
+    const inputFuso = document.querySelector('#nome');
+    if (inputFuso) {
+        inputFuso.value = textoFuso.trim();
+    }
+    if (resultado) {
+        resultado.textContent = "";
+    }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    const ultimoFusoSalvo = localStorage.getItem('ultimoFusoEstudado');
+
+    if (ultimoFusoSalvo) {
+        // Verifica se o fuso guardado ainda permanece estruturalmente válido
+        try {
+            Intl.DateTimeFormat(undefined, {timeZone: ultimoFusoSalvo});
+            inputpaís.value = ultimoFusoSalvo;
+            
+            iniciarCiclo(ultimoFusoSalvo);
+            fuso.textContent = `Exibindo horário para: ${ultimoFusoSalvo}`;
+
+            setTimeout(() => {
+                if (typeof window.dispararGeoGlobal === 'function') {
+                    window.dispararGeoGlobal();
+                }
+            }, 300);
+        } catch(e) {
+            localStorage.removeItem('ultimoFusoEstudado');
+            iniciarCiclo(null);
+        }
+    }
+});
